@@ -40,9 +40,10 @@ with this AST data structre in place we are ready to analyze the meaning of the 
 3. **semantic routines** : Traverse the AST and derive *addtional* meaning
 
 **typechecking** : type of each experssion is determined & checks for consistency with the rest of the program
-**generate intermediate code** : 
-    1. does *post order traversal* of the AST
-    2. generates IR (Intermediate Representation) instruction for each node on the tree
+**generate intermediate code**
+
+- does *post order traversal* of the AST
+- generates IR (Intermediate Representation) instruction for each node on the tree
 
 #### Example of AST to IR instruction
 
