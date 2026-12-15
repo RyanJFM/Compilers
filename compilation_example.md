@@ -17,6 +17,7 @@ in same sense *+* can be integer additon, floating additon, string concatination
 2. **parser** : the parser sees wether the *tokens* matches the *grammar* of the language
 
 *if our language uses the following grammar, each line of grammar is called a rule*
+
 ![tokens](media/grammar.png)
 
 ##### Explaining the grammar
