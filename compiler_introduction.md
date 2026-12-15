@@ -28,6 +28,7 @@ performs
 - register allocation : effectiely manage limited hardware registers
 - instruction selection & sequencing : assembly instructions in the most efficient forms
 
+[An example of how the compiler works](./compilation_example.md)
 
 
 
