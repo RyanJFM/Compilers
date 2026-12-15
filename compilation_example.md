@@ -2,7 +2,7 @@
 
 let's convert this into Assembly 
 
-'''
+''' C
     height = (width+56) * factor(foo);
 '''
 
