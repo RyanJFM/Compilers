@@ -2,9 +2,9 @@
 
 let's convert this into Assembly 
 
-''' C
+``` C
     height = (width+56) * factor(foo);
-'''
+```
 
 1. **scanner** : reads the source code character by character identify boundaries between symbols and emit a series of **tokens** each token is a small *data structure* that describes contents of the symbol
 
