@@ -2,7 +2,7 @@
 
 toolchain : *compiler* is one component in the tool chain that creates executables from the source code
 
-![tool chain](../media/compiler_toolchain.png)
+![tool chain](media/compiler_toolchain.png)
 
 **preprocessor** : code > source code
 > prepares the source code, in C and C++ its collection eveything that starts with '#' 
