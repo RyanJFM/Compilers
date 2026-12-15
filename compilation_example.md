@@ -6,7 +6,7 @@ let's convert this into Assembly
     height = (width+56) * factor(foo);
 ```
 
-1. **scanner** : reads the source code character by character identify boundaries between symbols and emit a series of **tokens** each token is a small *data structure* that describes contents of the symbol
+**scanner** : reads the source code character by character identify boundaries between symbols and emit a series of **tokens** each token is a small *data structure* that describes contents of the symbol
 
 ![tokens](media/tokens.png)
 
@@ -14,7 +14,7 @@ at this stage *factor* and *foo* are known as identifiers even tho one if a func
 in the same sense we do not know the type of *width*
 in same sense *+* can be integer additon, floating additon, string concatination or somthin esle..
 
-2. **parser** : the parser sees wether the *tokens* matches the *grammar* of the language
+**parser** : the parser sees wether the *tokens* matches the *grammar* of the language
 
 *if our language uses the following grammar, each line of grammar is called a rule*
 
