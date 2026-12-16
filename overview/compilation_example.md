@@ -8,7 +8,7 @@ let's convert this into Assembly
 
 **scanner** : reads the source code character by character identify boundaries between symbols and emit a series of **tokens** each token is a small *data structure* that describes contents of the symbol
 
-![tokens](media/tokens.png)
+![tokens](../media/tokens.png)
 
 at this stage *factor* and *foo* are known as identifiers even tho one if a function and the other is a variable, 
 in the same sense we do not know the type of *width*

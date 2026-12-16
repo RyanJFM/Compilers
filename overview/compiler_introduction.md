@@ -2,7 +2,7 @@
 
 ## Stages within a compiler
 
-![tool chain](media/compiler_stages.png)
+![tool chain](../media/compiler_stages.png)
 
 *stages of the UNIX compiler*
 
