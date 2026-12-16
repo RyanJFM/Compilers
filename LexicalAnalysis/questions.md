@@ -52,6 +52,7 @@ by the rules of :
 
 ```
 iffy : maximal munch
+iffy : maximal munch
 >= : maximal munch
 10
 ```
