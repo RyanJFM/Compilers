@@ -1,6 +1,6 @@
 ## From pattern to scanner
 
-[tokens](../media/fixed.drawio.png)
+![tokens](../media/fixed.drawio.png)
 
 | Stage | Purpose |
 |---|---|
