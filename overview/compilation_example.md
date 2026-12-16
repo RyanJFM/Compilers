@@ -18,7 +18,7 @@ in same sense *+* can be integer additon, floating additon, string concatination
 
 *if our language uses the following grammar, each line of grammar is called a rule*
 
-![tokens](media/grammar.png)
+![tokens](../media/grammar.png)
 
 ##### Explaining the grammar
 ----------------------------
@@ -47,7 +47,7 @@ with this AST data structre in place we are ready to analyze the meaning of the 
 
 #### Example of AST to IR instruction
 
-![tokens](media/AST_to_IR.png)
+![tokens](../media/AST_to_IR.png)
 
 
 **optimizer** : IR is the phase where most optimization happens
@@ -58,7 +58,7 @@ with this AST data structre in place we are ready to analyze the meaning of the 
 
 **code generator** : converts the optimied IR to Assembly
 
-![tokens](media/final_assembly.png)
+![tokens](../media/final_assembly.png)
 
 [Activities](./activity1.md)
 
