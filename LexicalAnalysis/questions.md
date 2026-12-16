@@ -21,11 +21,10 @@ Which of these are valid identifiers according to the regex?
 ```regex
 [A-Za-z_][A-Za-z0-9_]*
 ```
-A. count
----------
+(A). count
 B. 2count
-C. _value
-D. my_var123
+(C). _value
+(D). my_var123
 E. 123
 
 ### Question 3
@@ -35,9 +34,8 @@ What does this regex match?
 a(b|c)*
 ```
 
-A. Only a
-B. a, ab, ac, abb, acc, etc.
-----------------------------
+(A). Only a
+(B). a, ab, ac, abb, acc, etc.
 C. Only b and c
 D. Any string
 
