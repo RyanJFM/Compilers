@@ -36,3 +36,4 @@ It can also have somthin called **epsilon transition**
 ![DFA_ex](../media/nfa_ex.png)
 
 [How does the lexer actually work](./how_a_lexer_works.md)
+

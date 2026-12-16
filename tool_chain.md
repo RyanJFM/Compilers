@@ -24,4 +24,4 @@ toolchain : *compiler* is one component in the tool chain that creates executabl
 - selects final memory locations
 - 'links' code data from addresses
 
-[learn more on compiler](./compiler_introduction.md)
+[Pattern to Scanner](../Scanner/scanner.md)

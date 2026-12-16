@@ -1,6 +1,6 @@
 ## How a Lexer works
 
-![tokens](../media/flowOfLexer.drawio.png)
+![tokens](../media/fixed.drawio.png)
 
 **Steps**
 1. define Regex patterns for tokens
