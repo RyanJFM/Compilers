@@ -51,7 +51,7 @@ by the rules of :
 - Priority
 
 ```
-iffy : priority & maximal munch
+iffy : maximal munch
 >= : maximal munch
 10
 ```
