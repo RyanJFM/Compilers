@@ -18,7 +18,7 @@ The parser checks whether this sequence follows the language grammar.<br>
 
 If it does, the parser constructs a tree representing the structure called a **Parse Tree**
 
-**Q. Why does structure matter?**
+**Q. Why does structure matter?** <br>
 Consider:
 ```c
 1 + 2 * 3
@@ -132,7 +132,7 @@ Notice that a rule can refer to itself!
 
 This is called a **recursive grammar rule**
 
-> [! IMPORTANT]
+> [!IMPORTANT]
 You might see grammar written like this:<br>
 ```
 expr → expr + expr | NUM
