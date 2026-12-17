@@ -317,7 +317,7 @@ Not:
 
 ### pipeline
 
-![automata_types](./media/ew.png)
+![automata_types](./media/ew.drawio.pngpng)
 
 ## Operator Precedence & Associativity
 
@@ -420,3 +420,194 @@ This handles:
 **expr contains term, and term contains factor.**
 
 ![automata_types](./media/hierarchu.png)
+
+since *multipication* is at term level it binds more than *addition* in term level
+
+![automata_types](./media/graph1.png)
+
+The important thing is that multiplication stays inside the term.<br>
+
+Therefore, the expression is interpreted as:
+```
+2 + (3 * 4)
+```
+## Recursive Descent Parsing
+
+**Recursive Descent Parsing** is a parsing technique where we use functions to implement grammar rules.
+
+we can translate out grammar into functions
+
+```
+expr   → expr + term | expr - term | term
+
+term   → term * factor | term / factor | factor
+
+factor → NUM | ( expr )
+```
+
+| Grammar rule | Function |
+|---|---|
+| `expr` | `expr()` |
+| `term` | `term()` |
+| `factor` | `factor()` |
+
+## How do the functions work together?
+
+Imagine the parser receives these tokens:<br>
+```
+NUM(2) PLUS NUM(3) MULTIPLY NUM(4)
+```
+
+The parsing process starts by calling:<br>
+```c
+expr()
+```
+But expr() needs to recognize terms.<br>
+
+So it calls:
+```c
+term()
+```
+And term() needs to recognize factors.
+
+So it calls:
+```c
+factor()
+```
+The relationship looks like this:
+
+![automata_types](./media/function_calling.png)
+
+After recognizing the first factor, the functions return and continue processing the remaining operators and operands.
+
+**Q. Why is it called Recursive Descent?**<br>
+Recursive: Functions can call themselves, directly or indirectly.<br>
+Descent: Parsing starts from the grammar's highest-level rule and moves down towards smaller structures.<br>
+
+**Q. How does the parser read tokens?**
+
+Before implementing the functions, we need two important helper functions.<br>
+
+**A.** peek()<br>
+peek() looks at the next token WITHOUT consuming it.<br>
+
+Imagine our tokens are:<br>
+```
+NUM(2) PLUS NUM(3)
+```
+Initially:
+```
+Position = 0
+```
+Calling:
+```python
+peek()
+```
+Returns:
+```
+NUM(2)
+```
+But the position remains 0.<br>
+
+Think of peek() as looking through a window without moving forward.<br>
+
+**B.** expect()
+expect() checks whether the next token is what we expect.<br>
+
+For example:
+```python
+expect("NUM")
+```
+> [!IMPORTANT]
+>If the next token is NUM, it consumes that token and advances the position.<br>
+>If the next token isn't NUM, it reports a syntax error.<br>
+
+### Difference
+
+| Function | Purpose | Consumes token? |
+|---|---|---|
+| `peek()` | Inspect next token | No |
+| `expect()` | Check and consume token | Yes |
+
+## Understanding the token position & how the parser moves through the input
+
+Consider:
+```
+NUM(2) PLUS NUM(3)
+```
+Initially:
+```
+Tokens:   NUM(2) PLUS NUM(3)
+Position:  0
+```
+After:
+```
+expect("NUM")
+```
+We get:
+```
+Tokens:   NUM(2) PLUS NUM(3)
+Position:       1
+```
+- The token at position 0 has been consumed.
+
+Now peek() returns:
+```
+PLUS
+```
+**This is how the parser moves through the input.**
+
+## How do we implement factor()?
+
+```
+factor → NUM | ( expr )
+```
+
+for this..<br>
+
+**Case 1: Number**<br>
+
+If the next token is NUM, consume it and return a number node.<br>
+
+**Case 2: Parenthesized expression**<br>
+
+If the next token is (:
+1. Consume (.
+2. Parse the expression inside.
+3. Expect ).
+4. Return the resulting expression.
+
+### Here's the Python implementation:
+
+```python
+def factor():
+    if peek().kind == "NUM":
+        return Number(expect("NUM").value)
+
+    elif peek().kind == "LPAREN":
+        expect("LPAREN")
+        node = expr()
+        expect("RPAREN")
+        return node
+
+    else:
+        raise SyntaxError("Expected a number or '('")
+```
+
+Let's understand the important part:
+```python
+node = expr()
+```
+Notice that **factor()** calls **expr()**<br>
+
+This is necessary because parentheses can contain complete expressions.<br>
+
+For example:<br>
+```
+(2 + 3) * 4
+```
+The parser needs to parse 2 + 3 before continuing with multiplication.<br>
+
+### Our parser will eventually look like this
+
+![automata_types](./media/updated_parser.png)
