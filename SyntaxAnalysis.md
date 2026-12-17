@@ -238,8 +238,8 @@ If we read the leaves from left to right, we get:
 That's our original expression!
 
 > [!IMPORTANT]
-A **derivation** describes the steps used to generate an expression.<br>
-A **parse tree** visually represents those steps.
+> A **derivation** describes the steps used to generate an expression.<br>
+> A **parse tree** visually represents those steps.
 
 
 
