@@ -47,7 +47,7 @@ This why we need syntax analysis.<br>
 
 **A Context-Free Grammar (CFG) defines the rules for constructing valid statements in a language.**
 
-###### Components
+#### Components
 
 **A. Terminals**
 Terminals are the actual tokens that appear in the source code.<br>
@@ -86,3 +86,164 @@ expr → expr + term
 ```
 
 Means an expression can consist of another expression, followed by +, followed by a term.
+
+**D. Start Symbol**
+
+The start symbol is where the grammar begins.<br>
+
+For our arithmetic grammar:
+```
+expr
+```
+
+We start with expr and apply production rules to construct valid expressions.
+
+### Let's put everything together
+
+Consider this simple grammar:<br>
+```
+expr → expr + expr
+expr → NUM
+```
+Let's understand it.<br>
+
+We have two rules:<br>
+
+Rule 1:
+```
+expr → expr + expr
+```
+An expression can contain two expressions joined by +.<br>
+
+Rule 2:
+```
+expr → NUM
+```
+An expression can simply be a number.<br>
+
+This grammar can generate:
+```
+5
+5 + 3
+1 + 2 + 3
+```
+
+Notice that a rule can refer to itself!
+
+This is called a **recursive grammar rule**
+
+> [! IMPORTANT]
+You might see grammar written like this:<br>
+```
+expr → expr + expr | NUM
+```
+The | means OR.<br>
+
+So this is equivalent to:
+```
+expr → expr + expr
+expr → NUM
+```
+
+### summary
+
+| Component | Meaning | Example |
+|---|---|---|
+| Terminal | Actual token | `NUM`, `+` |
+| Non-terminal | Language structure | `expr`, `term` |
+| Production | Rule defining structure | `expr → expr + expr` |
+| Start symbol | Where parsing begins | `expr` |
+
+G = ( V, Σ, P, S)
+
+- V = Non-terminals
+- Σ = Terminals
+- P = Production rules
+- S = Start symbol
+
+# Topic 3 - Derivation and Parse Trees
+
+### What is Derivation?
+Derivation is the process of starting with the grammar's start symbol and repeatedly applying production rules until we generate the desired expression.
+
+ex:-
+```
+expr → expr + expr
+expr → expr * expr
+expr → NUM
+expr → (expr)
+```
+
+Here:
+- expr is a non-terminal.
+- NUM, +, *, ( and ) are terminals.
+We want to generate:
+
+```
+1 + 2 * 3
+```
+
+Step-by-step derivation
+We start with the start symbol:
+```
+expr
+```
+
+Step 1: Apply:
+```
+expr → expr + expr
+```
+Result:
+```
+expr + expr
+```
+Step 2: Replace the leftmost expr with NUM.
+```
+NUM + expr
+```
+Step 3: Replace the remaining expr with:
+```
+expr * expr
+```
+Result:
+```
+NUM + expr * expr
+```
+Step 4: Replace the remaining expressions with numbers.
+```
+1 + 2 * 3
+```
+We've successfully generated our expression!
+
+### What is a Parse Tree?
+A parse tree is a tree representation of how an expression was generated using grammar rules.<br>
+
+Let's use the same expression:
+```
+1 + 2 * 3
+```
+Its parse tree could look like this:
+             expr
+           /  |  \
+        expr  +  expr
+         |       / | \
+         1    expr * expr
+               |       |
+               2       3
+
+Let's understand it.
+- The top node is called the root.
+- The bottom nodes are called leaves.
+- The intermediate nodes represent grammatical structures.
+
+If we read the leaves from left to right, we get:
+```
+1 + 2 * 3
+```
+That's our original expression!
+
+> [! IMPORTANT]
+A **derivation** describes the steps used to generate an expression.<br>
+A **parse tree** visually represents those steps.
+
+![automata_types](./media/wings.png)
