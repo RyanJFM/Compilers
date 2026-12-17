@@ -241,5 +241,182 @@ That's our original expression!
 > A **derivation** describes the steps used to generate an expression.<br>
 > A **parse tree** visually represents those steps.
 
+## Ambiguous Grammars
+
+By using our 'grammar'
+```
+expr → expr + expr
+expr → expr * expr
+expr → NUM
+```
+Consider:
+```
+1 + 2 * 3
+```
+
+We can construct TWO different parse trees using the same grammar.
+
+![automata_types](./media/ambg.png)
+
+The same expression produces two different interpretations!<br>
+This happens because our grammar doesn't specify which operator has higher precedence.<br>
+
+**Ambiguous Grammar** : A grammar is ambiguous if at least one input string can produce more than one distinct parse tree.
+
+## How do we solve Ambiguous Grammars
+
+1. Operator Precedence
+2. Operator Associativity
+
+**Operator Precedence**<br>
+Determines which operator binds more tightly.<br>
+
+For example:
+```
+1 + 2 * 3
+```
+Multiplication has higher precedence than addition.<br>
+
+Therefore:
+```
+1 + (2 * 3)
+```
+
+## precedence order
+| Priority | Operators | Description |
+|---|---|---|
+| Higher | `!`, unary `-` | Unary |
+| | `*`, `/`, `%` | Multiplication |
+| | `+`, `-` | Addition |
+| | `<`, `<=`, `>`, `>=` | Relational |
+| | `==`, `!=` | Equality |
+| | `&&` | Logical AND |
+| | `||` | Logical OR |
+| Lower | `=` | Assignment |
 
 
+**Operator Associativity**<br>
+
+Determines how operators of the **SAME precedence** are grouped.<br>
+
+For example:
+```
+10 - 4 - 3
+```
+
+Subtraction is left-associative.<br>
+
+Therefore:
+```
+(10 - 4) - 3
+```
+Not:
+```
+10 - (4 - 3)
+```
+
+### pipeline
+
+![automata_types](./media/ew.png)
+
+## Operator Precedence & Associativity
+
+lets look at operator Precedence first it determines which operator gets evaluated first. <br>
+```c
+2 + 3 * 4
+```
+
+### Left Associativity vs Right Associativity
+
+**Left Associativity** <br>
+Evaluate from LEFT to RIGHT.
+```
+10 - 4 - 2
+```
+Becomes:<br>
+```
+(10 - 4) - 2
+```
+Then:<br>
+```
+6 - 2 = 4
+```
+
+**Right Associativity**<br>
+Evaluate from RIGHT to LEFT.
+```
+10 - 4 - 2
+```
+Becomes:
+```
+10 - (4 - 2)
+```
+Then:
+```
+10 - 2 = 8
+```
+| Operator | Associativity |
+|---|---|
+| `+`, `-` | Left to right |
+| `*`, `/`, `%` | Left to right |
+| `<`, `>`, `<=`, `>=` | Left to right |
+| `==`, `!=` | Left to right |
+| `&&`, `||` | Left to right |
+| `=` | Right to left |
+| Unary `!`, `-` | Right to left |
+
+## implementing precedence
+
+Instead of putting every operator into one grammar rule, we create different levels.<br>
+
+Consider:
+```
+expr
+term
+factor
+```
+
+Each represents a different level of precedence.
+
+## we introduce
+```
+expr   → expr + term | expr - term | term
+
+term   → term * factor | term / factor | factor
+
+factor → NUM | ( expr )
+```
+Let's understand it. <br>
+
+**A. Expression (expr)**
+```
+expr → expr + term
+     | expr - term
+     | term
+```
+This handles:
+- Addition
+- Subtraction
+
+**B. Term (term)**
+```
+term → term * factor
+     | term / factor
+     | factor
+```
+This handles:
+- Multiplication
+- Division
+
+**C. Factor (factor)**
+```
+factor → NUM
+       | ( expr )
+```
+This handles:
+- Numbers
+- Parenthesized expressions
+
+**expr contains term, and term contains factor.**
+
+![automata_types](./media/hierarchu.png)
