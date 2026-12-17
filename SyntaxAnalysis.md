@@ -223,13 +223,8 @@ Let's use the same expression:
 1 + 2 * 3
 ```
 Its parse tree could look like this:
-             expr
-           /  |  \
-        expr  +  expr
-         |       / | \
-         1    expr * expr
-               |       |
-               2       3
+
+![automata_types](./media/wings.png)
 
 Let's understand it.
 - The top node is called the root.
@@ -246,4 +241,5 @@ That's our original expression!
 A **derivation** describes the steps used to generate an expression.<br>
 A **parse tree** visually represents those steps.
 
-![automata_types](./media/wings.png)
+
+
